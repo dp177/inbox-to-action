@@ -1,0 +1,19 @@
+# Blueprint only: creating the services needs the owner's account.
+services:
+  - type: web
+    name: inbox-to-action
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: INBOX_DSN
+        fromDatabase:
+          name: inbox-to-action-db
+          property: connectionString
+
+databases:
+  - name: inbox-to-action-db
+    plan: free
+    databaseName: inbox
+    user: inbox
