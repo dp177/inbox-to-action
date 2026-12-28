@@ -41,7 +41,7 @@ def route(extraction: Extraction) -> tuple[str, str]:
 
 
 TEMPLATES = {
-    Intent.delivery: "Thanks for flagging this. We are checking the delivery of {order} and will "
+    Intent.delivery: "Thanks for flagging this. We are checking the delivery{order} and will "
                      "come back with the current status within one working day.",
     Intent.refund: "Thanks for getting in touch. We are looking at your refund{order} and will "
                    "confirm the next step within one working day.",
