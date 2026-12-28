@@ -26,19 +26,21 @@ python3 scripts_eval.py
 | Coverage | How often the extractor answers at all, so precision cannot be bought by answering nothing. |
 | Wilson interval | Ten records cannot support a point estimate. The interval is the honest statement. |
 
-## Current numbers (seed set, n=10)
+## Current numbers (real set, n=84)
 
 ```
-records: 10   abstained: 0
-whole-record accuracy: 80.0% [49.0-94.3]
+records: 84   abstained: 12
+whole-record accuracy: 36.9% [27.4-47.6]
 
-  intent             precision  90.0%  coverage 100.0%  wrong 1
-  order_id           precision 100.0%  coverage  70.0%  wrong 0
-  urgency            precision  80.0%  coverage 100.0%  wrong 2
-  requested_action   precision  85.7%  coverage  70.0%  wrong 1
-  customer_name      precision 100.0%  coverage  10.0%  wrong 0
+  intent             precision  72.2%  coverage  85.7%  wrong 20
+  order_id           precision 100.0%  coverage   4.8%  wrong 0
+  urgency            precision  47.9%  coverage  86.9%  wrong 38
+  requested_action   precision  64.5%  coverage  36.9%  wrong 11
+  customer_name      never answered
 ```
 
-That is a rule baseline on ten hand-labelled emails. The interval is 49-94%, so the
-number is an indication, not a result. It exists to set the bar the LLM extractor
-has to beat and to make the harness honest before there is anything to brag about.
+84 real @AmazonHelp messages, intent labels adjudicated in the source dataset, the other
+fields labelled under the rubric in `DECISIONS.md`. A rule baseline at 36.9% with an
+interval of 27-48 is not a product; it is the bar the LLM extractor has to beat, and it
+shows exactly which field breaks first (urgency, then intent).
+

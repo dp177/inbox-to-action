@@ -16,7 +16,7 @@ from extract.evaluate import format_report, load_gold, score
 
 def main() -> None:
     for name, path in (("seed set (10 authored emails)", "gold/labels.jsonl"),
-                       ("real set (42 Amazon support messages)", "gold/labels_real.jsonl")):
+                       ("real set (84 Amazon support messages)", "gold/labels_real.jsonl")):
         gold = load_gold(ROOT / path)
         print(f"=== {name} ===")
         print(format_report(score(gold, extract)))
