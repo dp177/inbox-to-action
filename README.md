@@ -48,3 +48,23 @@ shows exactly which field breaks first (urgency, then intent).
 A record the extractor answered nothing on counts as wrong, not right: the harness scores a
 record correct only when it answered at least one field and every answered field is right.
 Before that rule, a silent model scored 100%.
+
+## Model extractor versus the rule baseline
+
+The same 84 messages, the same harness, a free open-weights model with one prompt and no
+tuning (`docs/model-eval.txt` has the run and the raw output):
+
+| Field | Rule baseline | Qwen2.5-0.5B |
+| --- | --- | --- |
+| Whole-record accuracy | 25.0% [17.0-35.2] | 3.6% [1.2-10.0] |
+| Intent precision (coverage) | 72.2% (85.7%) | 9.5% (100%) |
+| Order id precision (coverage) | 100% (4.8%) | never answered |
+| Urgency precision (coverage) | 47.9% (86.9%) | 54.8% (100%) |
+| Requested action precision (coverage) | 64.5% (36.9%) | 43.7% (84.5%) |
+
+The model loses badly on whole-record accuracy, and the reason is specific: it produces
+valid JSON every time (0 invalid outputs) but maps intent to the six-way vocabulary almost
+at random, so 76 of 84 intents are wrong. It beats the baseline on urgency, which is the
+field where keywords were weakest. That is a real result, not a flattering one, and the
+next step it points to is a larger instruct model or constrained decoding over the intent
+enum, not more prompt tweaking on this sample.

@@ -1,0 +1,43 @@
+# Model extractor versus the rule baseline, on the same 84 messages
+
+Run: private Kaggle notebook on the owner's account, Qwen2.5-0.5B-Instruct (open weights,
+no API key, no paid credits), CPU only, 1314 seconds for 84 messages, 0 invalid outputs on
+the first attempt.
+Notebook: https://www.kaggle.com/code/djp177/notebooka6f59d0a2a
+
+The output below is the harness's own text. Nothing was tuned on the scored set: one prompt,
+one retry policy, the same 84 messages the rule baseline was scored on.
+
+| Field | Rule baseline | Qwen2.5-0.5B |
+| --- | --- | --- |
+| Whole-record accuracy | 25.0% [17.0-35.2] | 3.6% [1.2-10.0] |
+| Intent precision (coverage) | 72.2% (85.7%) | 9.5% (100%) |
+| Order id precision (coverage) | 100% (4.8%) | never answered |
+| Urgency precision (coverage) | 47.9% (86.9%) | 54.8% (100%) |
+| Requested action precision (coverage) | 64.5% (36.9%) | 43.7% (84.5%) |
+
+```
+cuda False threads 2
+running 84 messages...
+  10 messages, 0 invalid
+  20 messages, 0 invalid
+  30 messages, 0 invalid
+  40 messages, 0 invalid
+  50 messages, 0 invalid
+  60 messages, 0 invalid
+  70 messages, 0 invalid
+  80 messages, 0 invalid
+model: Qwen/Qwen2.5-0.5B-Instruct   messages: 84   seconds: 1314.3
+invalid outputs: 0 on the first try, 0 after one retry
+
+records: 84   abstained: 0
+whole-record accuracy: 3.6% [1.2-10.0]
+
+  intent             precision   9.5%  coverage 100.0%  wrong 76
+  order_id           never answered
+  urgency            precision  54.8%  coverage 100.0%  wrong 38
+  requested_action   precision  43.7%  coverage  84.5%  wrong 40
+  customer_name      never answered
+
+exit 0
+```
