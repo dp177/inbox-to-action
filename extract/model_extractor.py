@@ -55,6 +55,8 @@ class ModelExtractor:
 
     def __call__(self, subject: str, body: str) -> Extraction:
         self.calls += 1
+        if self.calls %% 10 == 0:
+            print(f"  {self.calls} messages, {self.invalid_first} invalid", flush=True)
         raw = self._gen(self._prompt(subject, body))
         record, error = self._parse(raw)
         if record is None:

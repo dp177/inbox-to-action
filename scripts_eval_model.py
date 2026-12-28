@@ -20,7 +20,9 @@ from extract.model_extractor import ModelExtractor  # noqa: E402
 
 
 def hf_generator(model_name: str, max_new_tokens: int = 200):
+    import os
     import torch
+    torch.set_num_threads(max(1, (os.cpu_count() or 2)))
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     tokenizer = AutoTokenizer.from_pretrained(model_name)
@@ -47,11 +49,13 @@ def main() -> None:
     ap.add_argument("--model", default="Qwen/Qwen2.5-1.5B-Instruct")
     ap.add_argument("--gold", default="gold/labels_real.jsonl")
     ap.add_argument("--out", default="")
+    ap.add_argument("--max-new-tokens", type=int, default=200)
     args = ap.parse_args()
 
     gold = load_gold(ROOT / args.gold)
     started = time.time()
-    extractor = ModelExtractor(hf_generator(args.model))
+    extractor = ModelExtractor(hf_generator(args.model, args.max_new_tokens))
+    print(f"running {len(gold)} messages...", flush=True)
     result = score(gold, extractor)
     elapsed = time.time() - started
 
