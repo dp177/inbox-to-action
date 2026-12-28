@@ -11,6 +11,7 @@ class Intent(str, Enum):
     delivery = "delivery"
     billing = "billing"
     account = "account"
+    order_change = "order_change"
     other = "other"
 
 
@@ -30,7 +31,8 @@ class RequestedAction(str, Enum):
 
 class Extraction(BaseModel):
     intent: Intent | None = None
-    order_id: str | None = Field(default=None, pattern=r"^[A-Z]{0,3}-?\d{4,}$")
+    order_id: str | None = Field(
+        default=None, pattern=r"^(?:\d{3}-\d{7}-\d{7}|[A-Z]{0,3}-?\d{4,})$")
     urgency: Urgency | None = None
     requested_action: RequestedAction | None = None
     customer_name: str | None = None

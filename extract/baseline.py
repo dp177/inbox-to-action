@@ -6,14 +6,18 @@ import re
 
 from .schema import Extraction, Intent, RequestedAction, Urgency
 
-ORDER_ID = re.compile(r"\b(?:order|#)\s*#?\s*([A-Z]{0,3}-?\d{4,})\b", re.IGNORECASE)
+# Amazon order ids look like 405-7027922-1427525; shorter ones appear as "order 4471".
+ORDER_ID = re.compile(
+    r"\b(?:order|#)\s*#?\s*((?:\d{3}-\d{7}-\d{7})|[A-Z]{0,3}-?\d{4,})\b", re.IGNORECASE)
 NAME = re.compile(r"\b(?:this is|my name is|i am|i'm)\s+([A-Z][a-z]{2,})\b")
 
 INTENT_WORDS = {
     Intent.refund: ("refund", "money back", "return", "reimburse"),
     Intent.delivery: ("delivery", "deliver", "parcel", "package", "shipping", "tracking", "arrived"),
-    Intent.billing: ("charge", "charged", "invoice", "billed", "payment"),
-    Intent.account: ("password", "login", "log in", "account", "locked", "reset"),
+    Intent.billing: ("charge", "charged", "invoice", "billed", "payment", "membership", "prime"),
+    Intent.account: ("password", "login", "log in", "account", "locked", "reset", "hacked"),
+    Intent.order_change: ("cancel", "change my address", "change the address", "update my address",
+                          "shipping address", "modify the order"),
 }
 ACTION_WORDS = {
     RequestedAction.refund: ("refund", "money back", "reimburse"),
