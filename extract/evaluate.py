@@ -50,7 +50,10 @@ def score(gold: list[dict], extractor) -> dict:
             else:
                 per_field[field]["wrong"] += 1
                 all_correct = False
-        records_correct += int(all_correct)
+        # A record the extractor answered nothing on is not correct: it is an abstention,
+        # and counting it as correct would let a silent model score 100%.
+        answered_any = any(getattr(pred, f) is not None for f in FIELDS)
+        records_correct += int(all_correct and answered_any)
         abstained += int(pred.intent is None)
 
     n = len(gold)

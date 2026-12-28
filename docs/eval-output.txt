@@ -10,7 +10,7 @@ whole-record accuracy: 80.0% [49.0-94.3]
 
 === real set (84 Amazon support messages) ===
 records: 84   abstained: 12
-whole-record accuracy: 36.9% [27.4-47.6]
+whole-record accuracy: 25.0% [17.0-35.2]
 
   intent             precision  72.2%  coverage  85.7%  wrong 20
   order_id           precision 100.0%  coverage   4.8%  wrong 0

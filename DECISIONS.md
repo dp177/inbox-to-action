@@ -39,3 +39,12 @@ no vocabulary). Urgency scoring 40.5% is left as it is rather than tuned to the 
 
 Reason: a baseline tuned on the set it is scored on tells you nothing, and the honest
 weakness is the argument for the LLM extractor that comes next.
+
+## D4 - A fully abstained record counts as wrong
+
+The harness used to score a record correct when every field it answered was right, which
+made a model that answers nothing score 100%. A record now counts as correct only if the
+extractor answered at least one field and all answered fields are right.
+
+Reason: abstention is the honest answer to a message the system cannot read, but it is not
+a correct extraction. Conflating the two would let the weakest extractor win the metric.

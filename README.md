@@ -30,7 +30,7 @@ python3 scripts_eval.py
 
 ```
 records: 84   abstained: 12
-whole-record accuracy: 36.9% [27.4-47.6]
+whole-record accuracy: 25.0% [17.0-35.2]
 
   intent             precision  72.2%  coverage  85.7%  wrong 20
   order_id           precision 100.0%  coverage   4.8%  wrong 0
@@ -40,7 +40,11 @@ whole-record accuracy: 36.9% [27.4-47.6]
 ```
 
 84 real @AmazonHelp messages, intent labels adjudicated in the source dataset, the other
-fields labelled under the rubric in `DECISIONS.md`. A rule baseline at 36.9% with an
-interval of 27-48 is not a product; it is the bar the LLM extractor has to beat, and it
+fields labelled under the rubric in `DECISIONS.md`. A rule baseline at 25.0% with an
+interval of 17-35 is not a product; it is the bar the model extractor has to beat, and it
 shows exactly which field breaks first (urgency, then intent).
 
+
+A record the extractor answered nothing on counts as wrong, not right: the harness scores a
+record correct only when it answered at least one field and every answered field is right.
+Before that rule, a silent model scored 100%.
