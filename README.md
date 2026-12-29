@@ -1,5 +1,11 @@
 # Inbox to action
 
+> **Live demo:** https://inbox-to-action-sszb.onrender.com  
+> Free tier, so it sleeps when idle and the first request can take ~50 seconds.
+> The free Postgres behind it expires on 28 January 2027; docs/live-deploy.txt has the
+> exact requests and responses recorded against this deployment.
+
+
 An email becomes a schema-constrained record (intent, order id, urgency, requested
 action, customer), a routing decision, and a drafted reply a human approves. The
 point of the project is the number: how often the record is right, measured on a
