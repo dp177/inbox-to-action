@@ -41,3 +41,11 @@ def test_approving_a_draft_twice_conflicts(client):
                        json={"reviewer": "daksh", "action": "APPROVE"}).status_code == 200
     assert client.post(f"/drafts/{draft_id}/decision",
                        json={"reviewer": "other", "action": "APPROVE"}).status_code == 409
+
+
+def test_root_serves_a_landing_page(client):
+    r = client.get("/")
+    assert r.status_code == 200
+    assert "text/html" in r.headers["content-type"]
+    assert "Inbox to action" in r.text
+    assert "25.0%" in r.text
