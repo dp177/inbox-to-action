@@ -4,6 +4,7 @@ services:
     name: inbox-to-action
     runtime: docker
     plan: free
+    region: virginia
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
     envVars:
