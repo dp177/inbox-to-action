@@ -19,9 +19,17 @@ class Conflict(Exception):
     pass
 
 
+# One free Postgres instance is shared by the three demos, so this service owns a
+# named schema instead of using "public". Every connection pins search_path to it.
+SCHEMA_NAME = "inbox"
+
+
 def connect(conninfo: str | None = None) -> psycopg.Connection:
-    return psycopg.connect(conninfo or os.environ["INBOX_DSN"],
+    conn = psycopg.connect(conninfo or os.environ["INBOX_DSN"],
                            row_factory=dict_row, autocommit=True)
+    conn.execute(f"create schema if not exists {SCHEMA_NAME}")
+    conn.execute(f"set search_path to {SCHEMA_NAME}")
+    return conn
 
 
 def apply_schema(conn) -> None:

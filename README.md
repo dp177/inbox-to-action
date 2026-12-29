@@ -68,3 +68,15 @@ at random, so 76 of 84 intents are wrong. It beats the baseline on urgency, whic
 field where keywords were weakest. That is a real result, not a flattering one, and the
 next step it points to is a larger instruct model or constrained decoding over the intent
 enum, not more prompt tweaking on this sample.
+
+## Where the data lives
+
+Render's free plan allows one Postgres per workspace, so the three portfolio demos share a
+single instance. This service owns the `inbox` schema: every connection runs
+`create schema if not exists inbox` and pins `search_path` to it, so it never writes to or
+reads from `public` and shares no table with the other two demos. `extract/schema.sql` is
+the only migration path and is applied on start.
+
+That free database expires on 28 January 2027, when Render deletes it. The demo link dies
+with it unless the instance is upgraded or replaced, so treat the live URL as a month-long
+demo rather than a permanent service.
