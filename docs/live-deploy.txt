@@ -1,0 +1,33 @@
+Live deployment check, 29 December 2026
+========================================
+URL: https://inbox-to-action-sszb.onrender.com
+(Render appended -sszb: the plain name belongs to another application on render.com.)
+Plan: Render Free (docker), database: the shared Render Postgres Free instance, own
+schema "inbox". Free instances sleep when idle.
+
+What the deployed instance answered:
+
+$ curl https://inbox-to-action-sszb.onrender.com/health
+{"status":"ok"}
+
+$ curl -X POST https://inbox-to-action-sszb.onrender.com/emails \
+    -H 'Content-Type: application/json' \
+    -d '{"external_id":"live-demo-1","from_addr":"customer@example.com",
+         "subject":"Where is my order 88112",
+         "body":"My order 88112 has not arrived and I would like a refund."}'
+{"duplicate":false,"email_id":"6d6e254e-6b9b-4107-be03-7b2bc855baa9",
+ "queue":"escalate","reason":"money movement: refund requested"}
+
+$ same request again
+{"duplicate":true,"email_id":"6d6e254e-6b9b-4107-be03-7b2bc855baa9"}
+
+$ curl https://inbox-to-action-sszb.onrender.com/drafts
+{"count":0,"drafts":[]}
+
+  The duplicate delivery is absorbed by the same row, the money-movement email is
+  routed to a human rather than an auto-draft, and the empty draft queue is the
+  correct consequence of that rule rather than a failure.
+
+The first deployment answered /health and then failed on /emails because nothing
+applied extract/schema.sql outside the tests. The app now applies it on startup inside
+the inbox schema.
