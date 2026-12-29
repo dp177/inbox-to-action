@@ -1,14 +1,24 @@
 """HTTP surface for the inbox pipeline: ingest an email, read the queue, decide a draft."""
 from __future__ import annotations
 
-from contextlib import contextmanager
+from contextlib import asynccontextmanager, contextmanager
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 from . import store
 
-app = FastAPI(title="Inbox to action")
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    # Own schema, created on boot (store.SCHEMA_NAME); every statement is
+    # "if not exists", so this is safe on every restart.
+    with store.connect() as conn:
+        store.apply_schema(conn)
+    yield
+
+
+app = FastAPI(title="Inbox to action", lifespan=lifespan)
 
 
 @contextmanager
